@@ -10,9 +10,15 @@ import { compoundInterest } from "./compound-interest";
 import { derivative } from "./derivative";
 import { integration } from "./integration";
 import { velocityTime } from "./velocity-time";
+import { indices } from "./indices";
+import { logarithms } from "./logarithms";
+import { inequalities } from "./inequalities";
+import { remainderTheorem } from "./remainder-theorem";
+import { stationaryPoints } from "./stationary-points";
+import { ratesOfChange } from "./rates-of-change";
 
 export const packs: Pack[] = [
   simultaneous, completingSquare, variation, apVsGp, quadraticGraphs, trigGraphs, coordinateGeometry, compoundInterest,
-  derivative, integration, velocityTime,
+  derivative, integration, velocityTime, indices, logarithms, inequalities, remainderTheorem, stationaryPoints, ratesOfChange,
 ];
 export const packById = (id: string) => packs.find((p) => p.id === id);
