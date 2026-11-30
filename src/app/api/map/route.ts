@@ -1,5 +1,6 @@
 import { askJSON, type Image } from "@/lib/gemini";
 import { mapperSchema, mapperSystem } from "@/lib/prompts";
+import { limit, LIMITS } from "@/lib/limit";
 import type { ParamChange } from "@/lib/types";
 
 export type MapReply = { packId: string; setParams: ParamChange[]; reply: string; speech: string };
@@ -8,6 +9,8 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_IMAGE_B64 = 7_000_000; // ~5 MB photo
 
 export async function POST(req: Request) {
+  const limited = limit(req, "map", LIMITS.map);
+  if (limited) return limited;
   const body = await req.json().catch(() => null);
   const question = typeof body?.question === "string" ? body.question.trim().slice(0, 2000) : "";
   const img = body?.image;

@@ -1,6 +1,7 @@
 import { askJSON } from "@/lib/gemini";
 import { tutorInput, tutorSchema, tutorSystem } from "@/lib/prompts";
 import { packById } from "@/packs";
+import { limit, LIMITS } from "@/lib/limit";
 import type { Level, ParamChange, Values } from "@/lib/types";
 
 export type TutorReply = { say: string; speech: string; setParams: ParamChange[]; challenge: string };
@@ -8,6 +9,8 @@ export type TutorReply = { say: string; speech: string; setParams: ParamChange[]
 const LEVELS: Level[] = ["SS1", "SS2", "SS3"];
 
 export async function POST(req: Request) {
+  const limited = limit(req, "tutor", LIMITS.tutor);
+  if (limited) return limited;
   const body = await req.json().catch(() => null);
   const pack = body && packById(String(body.packId));
   const message = typeof body?.message === "string" ? body.message.trim().slice(0, 2000) : "";
