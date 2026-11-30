@@ -1,0 +1,18 @@
+import type { Pack } from "@/lib/types";
+import { simultaneous } from "./simultaneous";
+import { completingSquare } from "./completing-square";
+import { variation } from "./variation";
+import { apVsGp } from "./ap-vs-gp";
+import { quadraticGraphs } from "./quadratic-graphs";
+import { trigGraphs } from "./trig-graphs";
+import { coordinateGeometry } from "./coordinate-geometry";
+import { compoundInterest } from "./compound-interest";
+import { derivative } from "./derivative";
+import { integration } from "./integration";
+import { velocityTime } from "./velocity-time";
+
+export const packs: Pack[] = [
+  simultaneous, completingSquare, variation, apVsGp, quadraticGraphs, trigGraphs, coordinateGeometry, compoundInterest,
+  derivative, integration, velocityTime,
+];
+export const packById = (id: string) => packs.find((p) => p.id === id);

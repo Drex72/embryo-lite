@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* light:… utilities apply only in light mode. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Scene (SVG) tokens. Dark is the default; light overrides below. */
+:root {
+  color-scheme: dark;
+  --ink-grid: #1e293b;
+  --ink-axis: #475569;
+  --ink-tick: #64748b;
+  --ink-soft: #94a3b8;
+  --ink-strong: #e2e8f0;
+  --ink-pop: #ffffff;
+  --ink-deep: #0f172a;
+  --ink-track: #334155;
+  --ink-label: #cbd5e1;
+  --c-sky: #7dd3fc;
+  --c-sky-2: #38bdf8;
+  --c-orange: #fb923c;
+  --c-amber: #f59e0b;
+  --c-amber-soft: #fde68a;
+  --c-yellow: #facc15;
+  --c-pink: #f472b6;
+  --c-green: #34d399;
+  --c-red: #f87171;
+  --tile-blue: #1d4ed8;
+  --tile-blue-edge: #93c5fd;
+  --tile-green: #059669;
+  --tile-green-edge: #6ee7b7;
+}
+
+/*
+ * Light mode. Components use Tailwind's slate/sky/amber utilities, which Tailwind v4
+ * reads from CSS variables, so remapping the scale here themes every component without
+ * touching its classes. Unlayered, so it beats Tailwind's @layer theme.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-slate-950: #f6f7f9;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e5e8ee;
+  --color-slate-700: #d3d9e2;
+  --color-slate-400: #556275;
+  --color-slate-300: #3f4a5c;
+  --color-slate-200: #1f2937;
+  --color-slate-100: #111827;
+  --color-slate-50: #0b1220;
+  --color-sky-950: #e0f2fe;
+  --color-sky-800: #7dd3fc;
+  --color-sky-600: #0369a1;
+  --color-sky-500: #0284c7;
+  --color-sky-400: #0369a1;
+  --color-sky-300: #075985;
+  --color-amber-950: #fef3c7;
+  --color-amber-700: #f59e0b;
+  --color-amber-200: #92400e;
+
+  --ink-grid: #e5e8ee;
+  --ink-axis: #94a3b8;
+  --ink-tick: #64748b;
+  --ink-soft: #556275;
+  --ink-strong: #1f2937;
+  --ink-pop: #0f172a;
+  --ink-deep: #ffffff;
+  --ink-track: #e5e8ee;
+  --ink-label: #334155;
+  --c-sky: #0284c7;
+  --c-sky-2: #0ea5e9;
+  --c-orange: #ea580c;
+  --c-amber: #d97706;
+  --c-amber-soft: #b45309;
+  --c-yellow: #ca8a04;
+  --c-pink: #db2777;
+  --c-green: #059669;
+  --c-red: #dc2626;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-slate-950);
+  color: var(--color-slate-200);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Loading shimmer for "thinking" placeholders. */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--color-slate-800) 25%, var(--color-slate-700) 50%, var(--color-slate-800) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
