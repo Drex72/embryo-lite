@@ -40,7 +40,21 @@ export type ReadoutsBlock = {
 // A road strip with a danfo whose position/speed come from the same params as the graph.
 export type RoadBlock = { type: "road"; pos: string; length: string; speed: string; accel?: string; unit?: string };
 
-export type Block = PlotBlock | TilesBlock | SequenceBlock | GaugeBlock | ReadoutsBlock | RoadBlock;
+// A geometry diagram in its own units (y up). Points are formulas of the params; shapes refer to points by id.
+export type GeoPoint = {
+  id: string; x: string; y: string; label?: string;
+  hidden?: boolean; // no dot, label only (helper points like a north tip)
+  drag?: { param: string; around?: string }; // around = centre point id: dragging sets param to the angle in degrees
+};
+export type GeoShape =
+  | { kind: "seg"; from: string; to: string; color?: string; dash?: boolean; arrow?: boolean; id?: string; label?: string; len?: boolean; unit?: string }
+  | { kind: "poly"; pts: string[]; color?: string; id?: string }
+  | { kind: "circle"; c: string; r: string; color?: string; id?: string }
+  // Angle at `at` from ray at→from to ray at→to. cw: measured clockwise (bearings), else the smaller angle.
+  | { kind: "angle"; at: string; from: string; to: string; label?: string; color?: string; id?: string; cw?: boolean; r?: number };
+export type GeoBlock = { type: "geo"; view: [number, number, number, number]; points: GeoPoint[]; shapes: GeoShape[] };
+
+export type Block = PlotBlock | TilesBlock | SequenceBlock | GaugeBlock | ReadoutsBlock | RoadBlock | GeoBlock;
 
 // One timed move inside a step: params glide to `set` over `ms` (linear = steady sweep, e.g. time passing).
 export type Beat = { set: Values; ms: number; ease?: "linear" };

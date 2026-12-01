@@ -16,9 +16,14 @@ import { inequalities } from "./inequalities";
 import { remainderTheorem } from "./remainder-theorem";
 import { stationaryPoints } from "./stationary-points";
 import { ratesOfChange } from "./rates-of-change";
+import { sineCosineRules } from "./sine-cosine-rules";
+import { bearings } from "./bearings";
+import { elevation } from "./elevation";
+import { circleTheorems } from "./circle-theorems";
 
 export const packs: Pack[] = [
   simultaneous, completingSquare, variation, apVsGp, quadraticGraphs, trigGraphs, coordinateGeometry, compoundInterest,
   derivative, integration, velocityTime, indices, logarithms, inequalities, remainderTheorem, stationaryPoints, ratesOfChange,
+  sineCosineRules, bearings, elevation, circleTheorems,
 ];
 export const packById = (id: string) => packs.find((p) => p.id === id);

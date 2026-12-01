@@ -7,10 +7,11 @@ import Sequence from "./blocks/Sequence";
 import Gauge from "./blocks/Gauge";
 import Readouts from "./blocks/Readouts";
 import Road from "./blocks/Road";
+import Geo from "./blocks/Geo";
 
 type Props = { pack: Pack; values: Values; setValue: (name: string, v: number) => void; highlight?: string };
 
-const isBig = (b: Block) => b.type === "road" || b.type === "plot" || b.type === "tiles" || b.type === "sequence";
+const isBig = (b: Block) => b.type === "road" || b.type === "geo" || b.type === "plot" || b.type === "tiles" || b.type === "sequence";
 
 function render(b: Block, i: number, { pack, values, setValue, highlight }: Props) {
   switch (b.type) {
@@ -20,6 +21,7 @@ function render(b: Block, i: number, { pack, values, setValue, highlight }: Prop
     case "gauge": return <Gauge key={i} block={b} values={values} />;
     case "readouts": return <Readouts key={i} block={b} values={values} />;
     case "road": return <Road key={i} block={b} values={values} highlight={highlight} />;
+    case "geo": return <Geo key={i} block={b} values={values} params={pack.params} setValue={setValue} highlight={highlight} />;
   }
 }
 
