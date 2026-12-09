@@ -65,7 +65,6 @@ export default function Geo({ block, values, params, setValue, highlight }: {
             </g>
           );
         }
-        // angle
         const v = pts[sh.at], u = unit(v, pts[sh.from]), w = unit(v, pts[sh.to]);
         const r = sh.r ?? 30, col = sh.color ?? "var(--c-yellow)";
         let val: number, mid: V2, sweep: number, large = 0;
